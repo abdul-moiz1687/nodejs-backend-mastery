@@ -11,7 +11,8 @@ app.post('/users',(req,res)=>{
     message:"User Created Sucessfully",
     data:userData
    })
-})
+})   
+
 
 app.get('/',(req,res)=>{
     res.send("All Products" )
