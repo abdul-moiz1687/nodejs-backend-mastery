@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Todo App</title>
+</head>
+<body>
+    
+    <h2>
+        Hello From EJS <%= user %>
+    </h2>
+
+<form action="/todo/add" method="POST">
+    <input type="text" name="data" placeholder="Enter Your Todo">
+
+  <button type="submit">Add Todo</button>
+
+</form>
+
+</body>
+</html>
