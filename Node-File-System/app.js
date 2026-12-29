@@ -5,6 +5,7 @@ const path = require('path')
 const formRoutes = require('./routes/form')
 const todoRoutes = require('./routes/todo')
 const authRoutes = require("./routes/auth");
+const {verify} = require('./middlewares/auth')
 
 const app = express()
 
@@ -28,7 +29,7 @@ app.set('views','views')
 
 // Form routes connect karna
 app.use('/form',formRoutes)
-app.use('/todo',todoRoutes)
+app.use('/todo',verify,todoRoutes)
 app.use('/auth',authRoutes)
 
 app.listen(3000, () => {

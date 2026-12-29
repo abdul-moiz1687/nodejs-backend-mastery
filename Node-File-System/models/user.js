@@ -1,6 +1,6 @@
-const { create } = require('domain')
 const fs = require('fs')
 const path = require('path')
+const bcrypt = require('bcrypt')
 
 
 const jsonFilePath = path.join(process.cwd(),'data','users.json')
@@ -50,11 +50,13 @@ if(matched){
 }
 const userId = Date.now()
 
+const hashedPassword = await bcrypt.hash(password,12)
+
  await writeData([
     ...users,
     {
         email,
-        password,
+        password : hashedPassword,
         userId
     }
  ])

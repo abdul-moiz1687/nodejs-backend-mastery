@@ -3,6 +3,11 @@ const {
     findUser
 } = require("../models/user");
 
+const bcrypt = require('bcrypt')
+const jwt = require('jsonwebtoken')
+
+const {SECRET_KEY} = require('../data/key');
+
 //Singup
 
 exports.createUser = async (email,password)=>{
@@ -26,13 +31,29 @@ try{
     }
     const user = await findUser(email.trim().toLowerCase())
 
-    if(!user || user.password !== password){
+    if(!user){
         return null
     }
- return{
-    email:user.email,
-   userId:user.userId
- };
+
+const passwordMatched = await bcrypt.compare(
+    password,
+    user.password
+)
+
+if(!passwordMatched){
+    return null
+}
+
+const token = jwt.sign(
+    {
+        email:user.email,
+        userId:user.userId
+    },
+    SECRET_KEY,{
+expiresIn:'1h'
+    }
+);
+return {token}
 
  }catch(error){
  throw error
