@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Support Chat</title>
+</head>
+<body>
+
+
+    <h1>Supporting Chat</h1>
+    
+<p id="status">Connecting....</p>
+
+<ul id="messages"></ul>
+
+<form id="room-form">
+    <input
+        type="text"
+        id="room-name"
+        placeholder="Enter room name"
+        required
+    >
+    <button type="submit">Join Room</button>
+</form>
+
+ <form id="chat-form">
+        <input
+            type="text"
+            id="message"
+            placeholder="Write a message..."
+            maxlength="500"
+            required
+        >
+
+        <button type="submit">Send</button>
+    </form>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/chat.js"></script>
+
+</body>
+</html>
